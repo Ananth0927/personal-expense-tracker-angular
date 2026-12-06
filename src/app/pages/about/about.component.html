@@ -1,0 +1,135 @@
+<div class="about-layout public-page-background">
+  <aside class="about-sidebar">
+    <a class="about-brand" routerLink="/login" aria-label="Expense Tracker home">
+      <span class="about-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M4.5 17.5 9 12.8l3.2 2.4L19.5 7"></path>
+          <path d="M14.8 7h4.7v4.7"></path>
+          <path d="M4.5 20h15"></path>
+        </svg>
+      </span>
+      <span>Expense<br>Tracker</span>
+    </a>
+
+    <p class="about-nav-label">WORKSPACE</p>
+    <nav class="about-nav" aria-label="Expense tracker pages">
+      <a routerLink="/overview"><span>⌂</span>Overview</a>
+      <a routerLink="/transactions"><span>↕</span>Transactions</a>
+      <a routerLink="/categories"><span>▦</span>Categories</a>
+      <a routerLink="/budgets"><span>◎</span>Budgets</a>
+    </nav>
+
+    <p class="about-nav-label about-info-label">INFORMATION</p>
+    <nav class="about-nav" aria-label="Information pages">
+      <a class="active" routerLink="/about" aria-current="page"><span>ⓘ</span>About</a>
+      <a routerLink="/contact"><span>✉</span>Contact</a>
+    </nav>
+
+    <div class="about-sidebar-cta">
+      <span class="about-cta-spark" aria-hidden="true">✦</span>
+      <strong>Start with a clearer picture.</strong>
+      <p>Bring your income, expenses, and monthly plans together.</p>
+      <a routerLink="/register">Create an account <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+
+  <main class="about-main">
+    <header class="about-topbar">
+      <span class="about-topbar-label">PERSONAL FINANCE WORKSPACE</span>
+      <a routerLink="/login">Sign in <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="about-content">
+      <div class="about-heading">
+        <div>
+          <p class="about-eyebrow">ABOUT EXPENSE TRACKER</p>
+          <h1>Make your money easier to understand.</h1>
+          <p class="about-lede">A practical place to record spending, see your monthly picture, and make a plan that fits your life.</p>
+        </div>
+      </div>
+
+      <div class="about-profile-layout">
+        <aside class="about-product-card" aria-label="Expense Tracker summary">
+          <div class="about-product-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M4 18.5 9 13l3 2.5L20 7"></path>
+              <path d="M15.5 7H20v4.5"></path>
+              <path d="M4 21h16"></path>
+            </svg>
+          </div>
+          <h2>Expense Tracker</h2>
+          <p class="about-product-subtitle">A personal finance workspace</p>
+          <a class="about-open-button" routerLink="/login">Explore the app <span aria-hidden="true">→</span></a>
+
+          <div class="about-product-divider"></div>
+          <p class="about-product-caption">BUILT FOR EVERYDAY MONEY</p>
+          <ul class="about-product-list">
+            <li><span class="about-list-dot dot-blue"></span>Income and expenses</li>
+            <li><span class="about-list-dot dot-green"></span>Flexible categories</li>
+            <li><span class="about-list-dot dot-purple"></span>Monthly budgets</li>
+          </ul>
+        </aside>
+
+        <section class="about-details-card" aria-label="About and benefits">
+          <nav class="about-tabs" aria-label="About sections">
+            <a href="#about-overview" class="selected">Overview</a>
+            <a href="#about-benefits">Benefits</a>
+            <a href="#about-features">Features</a>
+          </nav>
+
+          <section id="about-overview" class="about-detail-section">
+            <h2>About the app</h2>
+            <p>
+              Expense Tracker brings everyday money activity into one organized view. Record income and expenses,
+              review category totals, and set monthly budgets without juggling separate notes or spreadsheets.
+            </p>
+          </section>
+
+          <section id="about-benefits" class="about-detail-section">
+            <h2>How it helps</h2>
+            <div class="about-benefit-grid">
+              <article class="about-benefit">
+                <span class="benefit-icon benefit-blue" aria-hidden="true">↗</span>
+                <div>
+                  <h3>See your monthly picture</h3>
+                  <p>Review income, expenses, remaining balance, and recent activity together.</p>
+                </div>
+              </article>
+              <article class="about-benefit">
+                <span class="benefit-icon benefit-green" aria-hidden="true">◉</span>
+                <div>
+                  <h3>Understand spending</h3>
+                  <p>Use the category breakdown to see where recorded expenses are going.</p>
+                </div>
+              </article>
+              <article class="about-benefit">
+                <span class="benefit-icon benefit-purple" aria-hidden="true">↕</span>
+                <div>
+                  <h3>Keep records organized</h3>
+                  <p>Add, update, find, filter, or remove transactions as your activity changes.</p>
+                </div>
+              </article>
+              <article class="about-benefit">
+                <span class="benefit-icon benefit-orange" aria-hidden="true">◎</span>
+                <div>
+                  <h3>Plan with monthly budgets</h3>
+                  <p>Create an overall budget or set budgets for individual categories.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section id="about-features" class="about-detail-section about-feature-section">
+            <h2>Tools in your workspace</h2>
+            <div class="about-feature-tags">
+              <span>Monthly overview</span>
+              <span>Transaction search and filters</span>
+              <span>Income and expense categories</span>
+              <span>Monthly budgets</span>
+            </div>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>

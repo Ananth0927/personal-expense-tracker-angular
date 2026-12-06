@@ -1,0 +1,94 @@
+<app-page-shell>
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">YOUR FINANCIAL SNAPSHOT</div>
+      <h1>Good to see you <span class="wave">✦</span></h1>
+      <p class="muted">Here's what's happening with your money this month.</p>
+    </div>
+    <div class="heading-actions">
+      <input class="month-input" type="month" [(ngModel)]="month" (change)="load()">
+      <a class="btn btn-primary" routerLink="/transactions">＋ Add transaction</a>
+    </div>
+  </div>
+  @if (error) { <div class="alert-error">{{ error }}</div> }
+  <div class="summary-grid">
+    <article class="summary-card income-card">
+      <div class="summary-top"><span class="summary-icon">↗</span><span class="trend-label">MONEY IN</span><span class="card-dots">···</span></div>
+      <div class="summary-label">Total income</div>
+      <div class="summary-value">{{ summary?.totalIncome || 0 | currency:'INR':'symbol':'1.0-0' }}</div>
+      <div class="summary-foot"><span class="positive-dot"></span>Income recorded this month</div>
+    </article>
+    <article class="summary-card expense-card">
+      <div class="summary-top"><span class="summary-icon">↘</span><span class="trend-label">MONEY OUT</span><span class="card-dots">···</span></div>
+      <div class="summary-label">Total expenses</div>
+      <div class="summary-value">{{ summary?.totalExpenses || 0 | currency:'INR':'symbol':'1.0-0' }}</div>
+      <div class="summary-foot"><span class="orange-dot"></span>Expenses recorded this month</div>
+    </article>
+    <article class="summary-card balance-card">
+      <div class="summary-top"><span class="summary-icon">◈</span><span class="trend-label">YOUR BALANCE</span><span class="card-dots">···</span></div>
+      <div class="summary-label">Remaining balance</div>
+      <div class="summary-value">{{ summary?.remainingBalance || 0 | currency:'INR':'symbol':'1.0-0' }}</div>
+      <div class="summary-foot"><span class="positive-dot"></span>Income minus expenses</div>
+    </article>
+  </div>
+  <div class="dashboard-grid">
+    <section class="panel spending-panel">
+      <div class="panel-heading">
+        <div><h3>Spending breakdown</h3><p class="muted">Where your money went this month</p></div>
+        <span class="panel-tag">BY CATEGORY</span>
+      </div>
+      @if (hasCategories) {
+        <div class="chart-wrap"><canvas #expenseChart></canvas></div>
+        <div class="legend-list">
+          @for (item of categoryRows; track item.name) {
+            <div class="legend-row">
+              <span class="legend-dot" [style.background]="item.color"></span>
+              <span>{{ item.name }}</span>
+              <strong>{{ item.value | currency:'INR':'symbol':'1.0-0' }}</strong>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state compact">
+          <div class="empty-icon">◌</div>
+          <strong>No spending data yet</strong>
+          <p>Add an expense to see your category breakdown.</p>
+        </div>
+      }
+    </section>
+    <section class="panel recent-panel">
+      <div class="panel-heading">
+        <div><h3>Recent transactions</h3><p class="muted">Your latest money activity</p></div>
+        <a routerLink="/transactions" class="text-link">View all →</a>
+      </div>
+      @if (recent.length) {
+        <div class="recent-list">
+          @for (tx of recent; track tx.id) {
+            <div class="recent-row">
+              <span class="tx-avatar" [class.tx-income]="tx.type === 'INCOME'">{{ tx.type === 'INCOME' ? '↗' : '↘' }}</span>
+              <span class="recent-info">
+                <strong>{{ tx.description }}</strong>
+                <small>{{ tx.categoryName || 'Uncategorized' }} · {{ tx.transactionDate | date:'MMM d' }}</small>
+              </span>
+              <strong class="recent-amount" [class.amount-income]="tx.type === 'INCOME'">
+                {{ tx.type === 'INCOME' ? '+' : '−' }}{{ tx.amount | currency:'INR':'symbol':'1.0-0' }}
+              </strong>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-state compact">
+          <div class="empty-icon">↕</div>
+          <strong>Your activity will show here</strong>
+          <p>Start by adding your first transaction.</p>
+          <a routerLink="/transactions" class="text-link">Add transaction →</a>
+        </div>
+      }
+    </section>
+  </div>
+  <section class="insight-strip">
+    <span class="insight-star">✦</span>
+    <div><strong>A little insight</strong><p>{{ insight }}</p></div>
+    <a routerLink="/budgets" class="text-link">Manage budgets →</a>
+  </section>
+</app-page-shell>

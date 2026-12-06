@@ -1,0 +1,146 @@
+<main class="register-page public-page-background">
+  <section class="register-card" aria-label="Create a new account">
+    <div class="register-form-panel">
+      <div class="register-heading">
+        <p class="register-kicker">WELCOME TO SPENDWISE</p>
+        <h1>Create Account</h1>
+        <p class="register-description">Set up a clear, simple way to manage your personal finances.</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="register-form">
+        <div class="register-fields">
+          <div class="register-field">
+            <label for="register-name">Full name <span>*</span></label>
+            <input
+              id="register-name"
+              formControlName="name"
+              placeholder="Your name"
+              autocomplete="name"
+              [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
+              [attr.aria-describedby]="form.controls.name.touched && form.controls.name.invalid ? 'register-name-error' : null">
+            @if (form.controls.name.touched && form.controls.name.invalid) {
+              <small id="register-name-error" class="register-field-error" role="alert">
+                @if (form.controls.name.hasError('required')) {
+                  Enter your name.
+                } @else {
+                  Name must be 100 characters or fewer.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="register-field">
+            <label for="register-email">Email address <span>*</span></label>
+            <input
+              id="register-email"
+              type="email"
+              formControlName="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+              [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'register-email-error' : null">
+            @if (form.controls.email.touched && form.controls.email.invalid) {
+              <small id="register-email-error" class="register-field-error" role="alert">
+                @if (form.controls.email.hasError('required')) {
+                  Enter your email address.
+                } @else {
+                  Enter a valid email address.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="register-field register-field-wide">
+            <label for="register-password">Password <span>*</span></label>
+            <input
+              id="register-password"
+              type="password"
+              formControlName="password"
+              placeholder="At least 8 characters"
+              autocomplete="new-password"
+              [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+              [attr.aria-describedby]="form.controls.password.touched && form.controls.password.invalid ? 'register-password-error' : null">
+            @if (form.controls.password.touched && form.controls.password.invalid) {
+              <small id="register-password-error" class="register-field-error" role="alert">
+                @if (form.controls.password.hasError('required')) {
+                  Enter a password.
+                } @else {
+                  Password must be 8-72 characters long.
+                }
+              </small>
+            }
+          </div>
+        </div>
+
+        @if (error) {
+          <div class="register-error" role="alert">{{ error }}</div>
+        }
+
+        <button class="register-submit" type="submit" [disabled]="form.invalid || loading">
+          {{ loading ? 'Creating account...' : 'Sign up' }}
+        </button>
+      </form>
+
+      <p class="register-terms">Your details help personalize your finance workspace.</p>
+    </div>
+
+    <aside class="register-visual-panel" aria-label="Sign in and illustration">
+      <div class="member-login">
+        <span>Already a member?</span>
+        <a routerLink="/login">Login</a>
+      </div>
+
+      <div class="register-illustration">
+        <svg viewBox="0 0 420 330" role="img" aria-label="A person reviewing finances at a desk">
+          <ellipse cx="212" cy="170" rx="162" ry="126" fill="#dcecff"/>
+          <circle cx="85" cy="82" r="3" fill="#fff"/>
+          <circle cx="330" cy="105" r="4" fill="#fff"/>
+          <path d="M75 238h270" stroke="#bfd9f4" stroke-width="3" stroke-linecap="round"/>
+
+          <g class="illustration-card">
+            <rect x="28" y="52" width="116" height="62" rx="8" fill="#fff"/>
+            <path d="M28 60a8 8 0 0 1 8-8h100a8 8 0 0 1 8 8v7H28z" fill="#2694ed"/>
+            <circle cx="39" cy="59" r="2" fill="#fff"/>
+            <circle cx="47" cy="59" r="2" fill="#d9efff"/>
+            <rect x="42" y="79" width="45" height="7" rx="3.5" fill="#dcecff"/>
+            <rect x="42" y="92" width="76" height="5" rx="2.5" fill="#edf4fb"/>
+          </g>
+
+          <g>
+            <rect x="279" y="68" width="109" height="49" rx="8" fill="#fff"/>
+            <rect x="294" y="82" width="47" height="6" rx="3" fill="#dcecff"/>
+            <rect x="294" y="94" width="68" height="5" rx="2.5" fill="#edf4fb"/>
+            <rect x="365" y="83" width="12" height="22" rx="3" fill="#b9ddfb"/>
+          </g>
+
+          <path d="M265 151v82c0 11-9 20-20 20h-8v-9h7c6 0 11-5 11-11v-82z" fill="#f3bd46"/>
+          <path d="M244 232h21v12h-21z" rx="5" fill="#f3bd46"/>
+          <path d="M231 247h36v7h-36z" rx="3.5" fill="#e5a92f"/>
+          <path d="M185 230h91v8h-91z" rx="4" fill="#263a59"/>
+
+          <path d="M187 237h11l-3 54h-10z" fill="#253b59"/>
+          <path d="M260 237h11l9 54h-10z" fill="#253b59"/>
+          <path d="M178 289h20v7h-24c-4 0-5-4-1-6z" fill="#2c9cf0"/>
+          <path d="M268 289h14l10 7h-24z" fill="#2c9cf0"/>
+
+          <path d="M201 132c-8 7-14 17-17 31l-9 42 17 4 17-42 17 15 13-14-26-31z" fill="#276fba"/>
+          <path d="M215 133c14 0 22 9 25 24l7 31-18 5-12-29-12-10z" fill="#348bd1"/>
+          <path d="M188 163l-18 28 11 8 21-24z" fill="#f0b69d"/>
+          <path d="M242 154l-19 27 9 8 21-23z" fill="#f0b69d"/>
+          <circle cx="246" cy="166" r="7" fill="#efb59c"/>
+
+          <path d="M199 101c0-15 11-25 25-25 13 0 22 10 22 24 0 9-4 17-10 22l-25-3c-7-4-12-10-12-18z" fill="#f0b69d"/>
+          <path d="M196 105c-2-17 8-32 28-34 16-2 28 8 30 22-10-1-18-5-24-11-7 11-18 17-34 18z" fill="#263447"/>
+          <path d="M231 115l-2 18c-1 6-7 10-13 9l-7-2 3-27z" fill="#e9a98e"/>
+
+          <path d="M79 216h125l-8 8H87z" fill="#263a59"/>
+          <path d="M107 154h67l18 62h-77z" fill="#1e8fe3"/>
+          <path d="M112 159h57l13 49h-57z" fill="#83d0ff"/>
+          <path d="M129 215h49l-6 7h-49z" fill="#2c9cf0"/>
+          <circle cx="143" cy="184" r="3" fill="#e8f7ff"/>
+          <path d="M232 190h15" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        </svg>
+      </div>
+    </aside>
+  </section>
+</main>

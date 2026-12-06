@@ -1,0 +1,143 @@
+<main class="login-page public-page-background">
+  <section class="login-site">
+    <header class="login-header">
+      <a class="public-brand" routerLink="/login" aria-label="Expense Tracker home">
+        <span class="public-brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M4.5 17.5 9 12.8l3.2 2.4L19.5 7"></path>
+            <path d="M14.8 7h4.7v4.7"></path>
+            <path d="M4.5 20h15"></path>
+          </svg>
+        </span>
+        <span class="public-brand-text">Expense<br>Tracker</span>
+      </a>
+      <nav class="login-nav" aria-label="Public navigation">
+        <a routerLink="/about">About</a>
+        <a routerLink="/contact">Contact</a>
+      </nav>
+      <div class="login-header-actions">
+        <a class="login-register-button" routerLink="/register">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="9" cy="7" r="3.25"></circle>
+            <path d="M3.5 20v-1a5.5 5.5 0 0 1 11 0v1"></path>
+            <path d="M19 8v7"></path>
+            <path d="M15.5 11.5h7"></path>
+          </svg>
+          New User Registration
+        </a>
+      </div>
+    </header>
+
+    <section class="login-main">
+      <div class="login-hero">
+        <div class="login-promo">
+          <p class="login-promo-kicker">PERSONAL FINANCE</p>
+          <h1>Make a plan<br>for your money.</h1>
+          <p>Track income and expenses, understand your spending, and set monthly goals.</p>
+        </div>
+
+        <div class="login-illustration">
+          <svg viewBox="0 0 430 285" role="img" aria-label="Finance chart displayed on a computer">
+            <ellipse cx="212" cy="173" rx="178" ry="104" fill="#d9e7ff" />
+            <circle cx="74" cy="92" r="18" fill="#fff" opacity=".8" />
+            <circle cx="352" cy="112" r="23" fill="#fff" opacity=".74" />
+            <path d="M37 239h351" stroke="#fff" stroke-width="7" stroke-linecap="round" />
+
+            <rect x="83" y="46" width="247" height="158" rx="12" fill="#28364d" />
+            <rect x="95" y="58" width="223" height="131" rx="5" fill="#1c293c" />
+            <path d="M105 88h202M105 115h202M105 142h202M105 169h202" stroke="#45566e" stroke-width="1" opacity=".7" />
+            <path d="M108 162 132 151l20 7 22-25 20 9 23-19 20 8 20-21 22 4 25-16v45H108z" fill="#338fe1"
+              opacity=".56" />
+            <path d="m108 155 24-10 20 6 22-22 20 8 23-17 20 6 20-17 22 2 25-14" fill="none" stroke="#71c9ff"
+              stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="304" cy="103" r="4" fill="#9be5ff" />
+            <path d="M184 204h46v25h-46z" fill="#35445a" />
+            <path d="M162 229h90l-9 10h-72z" fill="#26364a" />
+            <circle cx="207" cy="220" r="4" fill="#49aef1" />
+
+            <path d="M349 193c-6-10-6-23-2-36 3-10 8-18 17-18 10 0 15 9 14 19l-4 35z" fill="#27374d" />
+            <circle cx="366" cy="128" r="11" fill="#efb59b" />
+            <path d="M355 127c-1-11 5-18 13-18 8 0 13 6 13 14-7-1-12-4-16-9-2 6-5 10-10 13z" fill="#27364a" />
+            <path d="M362 150c8-4 17 0 20 8l7 23-26 4-9-22c-2-6 2-11 8-13z" fill="#f3f5fa" />
+            <path d="M359 181h28l-3 7h-27z" fill="#27364a" />
+            <path d="M362 186h7l-4 38h-7zM380 186h7l5 38h-7z" fill="#27384e" />
+            <path d="M355 223h11v5h-17c-3 0-3-3-1-4zM384 223h10l7 5h-16z" fill="#27364a" />
+
+            <path d="M54 213v-28c0-7 5-12 12-12h5v40" fill="#49a9e7" />
+            <path d="M49 213h28v6H49z" fill="#348bd1" />
+            <circle cx="66" cy="169" r="9" fill="#61c69c" />
+            <path d="M66 160c-10-11-8-20 1-27 4 9 4 17-1 27zM67 160c3-12 10-17 20-16-3 10-10 15-20 16z"
+              fill="#53b88f" />
+            <circle cx="327" cy="226" r="8" fill="#56c79b" />
+            <path d="M318 232c2-12 9-16 19-16 1 11-5 17-19 16z" fill="#40aa84" />
+          </svg>
+        </div>
+      </div>
+
+      <section class="login-form-panel" aria-labelledby="login-title">
+        <div class="login-form-heading">
+          <h2 id="login-title">Log in</h2>
+        </div>
+        <p class="login-intro">Welcome back. Enter your details to continue.</p>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+          <div class="login-field-group">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" formControlName="email" placeholder="example@email.com"
+              autocomplete="email" [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+              [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'login-email-error' : null">
+            @if (form.controls.email.touched && form.controls.email.invalid) {
+            <small id="login-email-error" class="login-field-error" role="alert">
+              @if (form.controls.email.hasError('required')) {
+              Enter your email address.
+              } @else {
+              Enter a valid email address.
+              }
+            </small>
+            }
+          </div>
+
+          <div class="login-field-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" formControlName="password" placeholder="Password"
+              autocomplete="current-password"
+              [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+              [attr.aria-describedby]="form.controls.password.touched && form.controls.password.invalid ? 'login-password-error' : null">
+            @if (form.controls.password.touched && form.controls.password.invalid) {
+            <small id="login-password-error" class="login-field-error" role="alert">Enter your password.</small>
+            }
+          </div>
+
+          @if (error) {
+          <div class="login-error" role="alert">{{ error }}</div>
+          }
+
+          <button class="login-submit" type="submit" [disabled]="form.invalid || loading">
+            {{ loading ? 'Logging in...' : 'Log In' }}
+          </button>
+        </form>
+
+        <p class="login-register-note">Don’t have an account yet? <a routerLink="/register">Register now</a></p>
+      </section>
+    </section>
+
+    <footer class="login-footer">
+      <a class="login-footer-brand" routerLink="/login">Expense Tracker</a>
+      <div class="login-footer-group">
+        <strong>Product</strong>
+        <a routerLink="/about">About</a>
+        <a routerLink="/contact">Contact</a>
+      </div>
+      <div class="login-footer-group">
+        <strong>Workspace</strong>
+        <a routerLink="/overview">Overview</a>
+        <a routerLink="/transactions">Transactions</a>
+      </div>
+      <div class="login-footer-group">
+        <strong>Planning</strong>
+        <a routerLink="/categories">Categories</a>
+        <a routerLink="/budgets">Budgets</a>
+      </div>
+    </footer>
+  </section>
+</main>

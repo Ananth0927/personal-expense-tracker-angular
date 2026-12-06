@@ -1,0 +1,219 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.public-header {
+  width: min(100%, 1440px);
+  min-height: 130px;
+  margin: 0 auto;
+  padding: 44px clamp(28px, 9vw, 120px) 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.public-header-blue .public-brand {
+  color: #fff;
+}
+
+.public-header-blue .public-brand-icon {
+  background: rgba(255, 255, 255, .16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
+}
+
+.public-header-blue .public-nav a {
+  color: rgba(255, 255, 255, .82);
+}
+
+.public-header-blue .public-nav a:hover,
+.public-header-blue .public-nav a.active {
+  color: #fff;
+}
+
+.public-header-blue .public-signup {
+  border-color: rgba(255, 255, 255, .5);
+  background: rgba(255, 255, 255, .13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
+  color: #fff;
+}
+
+.public-header-blue .public-signup:hover {
+  border-color: #fff;
+  background: #fff;
+  color: #426bb9;
+}
+
+.public-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #4a5269;
+  flex: 0 0 auto;
+}
+
+.public-brand-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #625ef1 0%, #9857e8 100%);
+  box-shadow: 0 6px 14px rgba(105, 83, 225, .25);
+}
+
+.public-brand-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.public-brand-text {
+  font: 800 clamp(22px, 2.6vw, 30px)/1.04 'Manrope', sans-serif;
+  letter-spacing: -1.2px;
+}
+
+.public-header-actions,
+.public-nav {
+  display: flex;
+  align-items: center;
+}
+
+.public-header-actions {
+  gap: clamp(12px, 1.3vw, 16px);
+  padding-top: 5px;
+}
+
+.public-nav {
+  gap: clamp(14px, 2.2vw, 28px);
+}
+
+.public-nav a {
+  color: #687087;
+  font-size: 13px;
+  transition: color .18s ease;
+}
+
+.public-nav a:hover,
+.public-nav a.active {
+  color: #6358e8;
+}
+
+.public-signup {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid #6b5fe0;
+  border-radius: 13px;
+  background: linear-gradient(115deg, #625ef1 0%, #8058e9 58%, #9857e8 100%);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .1px;
+  white-space: nowrap;
+  box-shadow: 0 7px 16px rgba(104, 87, 216, .24), inset 0 1px 0 rgba(255, 255, 255, .18);
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.public-signup-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.public-signup:hover {
+  border-color: #584cc9;
+  background: linear-gradient(115deg, #514bcf 0%, #704bd2 58%, #8246d2 100%);
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(104, 87, 216, .3), inset 0 1px 0 rgba(255, 255, 255, .18);
+  transform: translateY(-1px);
+}
+
+.public-brand:focus-visible,
+.public-nav a:focus-visible,
+.public-signup:focus-visible {
+  outline: 3px solid rgba(104, 98, 216, .3);
+  outline-offset: 4px;
+}
+
+.public-signup:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  .public-header {
+    min-height: auto;
+    padding: 30px 24px 18px;
+    align-items: center;
+  }
+
+  .public-brand {
+    gap: 9px;
+  }
+
+  .public-brand-icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    border-radius: 12px;
+  }
+
+  .public-brand-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .public-brand-text {
+    font-size: 22px;
+  }
+
+  .public-header-actions {
+    gap: 14px;
+    padding-top: 0;
+  }
+
+}
+
+@media (min-width: 761px) {
+  .public-nav {
+    margin-right: 20px;
+  }
+
+  .public-signup {
+    position: relative;
+    left: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .public-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 20px 16px;
+  }
+
+  .public-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .public-nav {
+    gap: 22px;
+  }
+}

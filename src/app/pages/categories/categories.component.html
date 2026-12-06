@@ -1,0 +1,66 @@
+<app-page-shell>
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">ORGANIZE YOUR MONEY</div>
+      <h1>Categories</h1>
+      <p class="muted">Group your activity so your spending patterns are easier to understand.</p>
+    </div>
+  </div>
+  @if (error) { <div class="alert-error">{{ error }}</div> }
+  <div class="category-layout">
+    <section class="panel category-create">
+      <div class="panel-heading">
+        <div>
+          <h3>Create a category</h3>
+          <p class="muted">Add a label for income or expenses.</p>
+        </div>
+        <span class="panel-symbol">＋</span>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="create()" class="form-stack">
+        <label>Category name</label>
+        <input formControlName="name" placeholder="e.g. Groceries">
+        <label>Category type</label>
+        <div class="type-toggle">
+          <button type="button" [class.active-expense]="form.controls.type.value === 'EXPENSE'" (click)="form.controls.type.setValue('EXPENSE')">↘ Expense</button>
+          <button type="button" [class.active-income]="form.controls.type.value === 'INCOME'" (click)="form.controls.type.setValue('INCOME')">↗ Income</button>
+        </div>
+        @if (formError) { <div class="alert-error">{{ formError }}</div> }
+        <button class="btn btn-primary btn-full" [disabled]="form.invalid || saving">
+          {{ saving ? 'Creating...' : 'Create category' }}
+        </button>
+      </form>
+    </section>
+    <section class="panel category-list-panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Your categories</h3>
+          <p class="muted">{{ categories.length }} categories available</p>
+        </div>
+      </div>
+      <div class="category-columns">
+        <div>
+          <div class="list-subtitle"><span class="positive-dot"></span> INCOME</div>
+          @for (cat of incomeCategories; track cat.id) {
+            <div class="category-item">
+              <span class="category-symbol income-symbol">↗</span>
+              <strong>{{ cat.name }}</strong>
+              <span class="category-kind">Income</span>
+            </div>
+          }
+          @if (!incomeCategories.length) { <p class="muted tiny-empty">No income categories yet.</p> }
+        </div>
+        <div>
+          <div class="list-subtitle"><span class="orange-dot"></span> EXPENSES</div>
+          @for (cat of expenseCategories; track cat.id) {
+            <div class="category-item">
+              <span class="category-symbol expense-symbol">↘</span>
+              <strong>{{ cat.name }}</strong>
+              <span class="category-kind">Expense</span>
+            </div>
+          }
+          @if (!expenseCategories.length) { <p class="muted tiny-empty">No expense categories yet.</p> }
+        </div>
+      </div>
+    </section>
+  </div>
+</app-page-shell>

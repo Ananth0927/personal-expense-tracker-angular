@@ -1,0 +1,73 @@
+<app-page-shell>
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">PLAN WITH PURPOSE</div>
+      <h1>Monthly budgets</h1>
+      <p class="muted">Set spending limits and give every rupee a direction.</p>
+    </div>
+    <input class="month-input" type="month" [(ngModel)]="month" (change)="load()">
+  </div>
+  @if (error) { <div class="alert-error">{{ error }}</div> }
+  <div class="budget-layout">
+    <section class="panel budget-form-panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Set a budget</h3>
+          <p class="muted">Create a monthly spending target.</p>
+        </div>
+        <span class="panel-symbol">◎</span>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="create()" class="form-stack">
+        <label>Monthly limit (₹)</label>
+        <input type="number" min="0.01" step="0.01" formControlName="amountLimit" placeholder="e.g. 10000">
+        <label>Budget month</label>
+        <input type="month" formControlName="month">
+        <label>Category <span class="optional">(optional)</span></label>
+        <select formControlName="categoryId">
+          <option [ngValue]="null">Overall / all expenses</option>
+          @for (cat of expenseCategories; track cat.id) {
+            <option [ngValue]="cat.id">{{ cat.name }}</option>
+          }
+        </select>
+        @if (formError) { <div class="alert-error">{{ formError }}</div> }
+        <button class="btn btn-primary btn-full" [disabled]="form.invalid || saving">
+          {{ saving ? 'Saving...' : 'Create budget' }}
+        </button>
+      </form>
+    </section>
+    <section class="panel budget-list-panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Your budgets</h3>
+          <p class="muted">Targets for {{ month }}</p>
+        </div>
+        <span class="panel-tag">{{ budgets.length }} ACTIVE</span>
+      </div>
+      @for (budget of budgets; track budget.id) {
+        <div class="budget-item">
+          <div class="budget-item-top">
+            <div>
+              <strong>{{ budget.categoryName || 'Overall spending' }}</strong>
+              <small>{{ budget.categoryName ? 'Category budget' : 'Monthly budget' }}</small>
+            </div>
+            <button class="delete-link" (click)="remove(budget)">Remove</button>
+          </div>
+          <div class="budget-number">
+            {{ budget.amountLimit | currency:'INR':'symbol':'1.0-0' }} <span>limit</span>
+          </div>
+          <div class="budget-track"><span [style.width.%]="0"></span></div>
+          <div class="budget-caption">
+            <span>Spending progress is available from your transaction history.</span>
+            <strong>{{ budget.month }}</strong>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <div class="empty-icon">◎</div>
+          <strong>No budgets for this month</strong>
+          <p>Create a budget to start planning your spending.</p>
+        </div>
+      }
+    </section>
+  </div>
+</app-page-shell>
