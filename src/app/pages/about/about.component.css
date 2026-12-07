@@ -67,25 +67,22 @@
   text-align: center;
 }
 
-.about-product-icon {
+.about-product-photo {
   display: grid;
-  width: 72px;
-  height: 72px;
+  width: 96px;
+  height: 96px;
   place-items: center;
-  border: 7px solid #edf5ff;
+  overflow: hidden;
+  border: 4px solid #edf5ff;
   border-radius: 50%;
   background: #dcecff;
-  color: #4a83cb;
 }
 
-.about-product-icon svg {
-  width: 30px;
-  height: 30px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.7;
+.about-product-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 27%;
 }
 
 .about-product-card h2 {
@@ -325,16 +322,10 @@
     text-align: left;
   }
 
-  .about-product-icon {
+  .about-product-photo {
     grid-row: span 3;
-    width: 54px;
-    height: 54px;
-    border-width: 5px;
-  }
-
-  .about-product-icon svg {
-    width: 24px;
-    height: 24px;
+    width: 96px;
+    height: 96px;
   }
 
   .about-product-card h2 {
