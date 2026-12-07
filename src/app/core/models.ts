@@ -46,6 +46,14 @@ export interface BudgetRequest {
   categoryId: number | null;
 }
 
+export interface MonthlyEmailSummaryRequest {
+  userId: number;
+  emailId: string;
+  totalSalary: number;
+  totalExpense: number;
+  totalBudget: number;
+}
+
 export interface DashboardSummary {
   month: string;
   totalIncome: number;

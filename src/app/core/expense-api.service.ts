@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import {
-  Budget, BudgetRequest, Category, DashboardSummary,
+  Budget, BudgetRequest, Category, DashboardSummary, MonthlyEmailSummaryRequest,
   Transaction, TransactionRequest
 } from './models';
 
@@ -54,5 +54,9 @@ export class ExpenseApiService {
 
   deleteBudget(id: number) {
     return this.http.delete<void>(`${this.base}/budgets/${id}`);
+  }
+
+  sendMonthlyEmailSummary(payload: MonthlyEmailSummaryRequest) {
+    return this.http.post<void>(`${this.base}/notifications/monthly-summary`, payload);
   }
 }

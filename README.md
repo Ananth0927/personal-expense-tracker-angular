@@ -66,6 +66,11 @@ The frontend expects these backend endpoints:
 | GET/POST | `/api/categories` | List/create categories |
 | GET/POST | `/api/budgets?month=YYYY-MM` / `/api/budgets` | List/create budgets |
 | DELETE | `/api/budgets/{id}` | Delete budget |
+| POST | `/api/notifications/monthly-summary` | Email the current monthly summary to the authenticated user |
+
+The overview calls this endpoint only when the user turns on **Enable email**. Its request body
+contains only `userId`, `emailId`, `totalSalary` (total income), `totalExpense`, and `totalBudget`
+(sum of configured limits). Loading Overview and turning the switch off make no email API request.
 
 ## Run backend and frontend together
 

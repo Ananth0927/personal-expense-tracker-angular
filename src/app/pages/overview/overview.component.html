@@ -6,10 +6,27 @@
       <p class="muted">Here's what's happening with your money this month.</p>
     </div>
     <div class="heading-actions">
+      <label class="email-toggle" [class.email-toggle-disabled]="emailToggleDisabled">
+        <span>{{ emailSaving ? 'Updating email…' : 'Enable email' }}</span>
+        <input
+          type="checkbox"
+          role="switch"
+          aria-label="Enable email summaries and budget alerts"
+          [ngModel]="emailEnabled"
+          [disabled]="emailToggleDisabled"
+          (ngModelChange)="updateEmailPreference($event)">
+        <span class="email-toggle-track" aria-hidden="true"></span>
+      </label>
       <input class="month-input" type="month" [(ngModel)]="month" (change)="load()">
       <a class="btn btn-primary" routerLink="/transactions">＋ Add transaction</a>
     </div>
   </div>
+  @if (emailError) {
+  <div class="alert-error" role="alert">{{ emailError }}</div>
+  }
+  @if (emailStatus) {
+  <p class="email-status" role="status">{{ emailStatus }}</p>
+  }
   @if (error)
   {
   <div class="alert-error">{{ error }}</div>
