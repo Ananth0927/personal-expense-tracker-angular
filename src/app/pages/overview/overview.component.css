@@ -41,6 +41,15 @@
   color: #e9a05c;
 }
 
+.expense-card.over-budget .summary-value {
+  color: #b42336;
+}
+
+.expense-card.over-budget .summary-icon {
+  background: #fff0f1;
+  color: #c33b4b;
+}
+
 .balance-card .summary-icon {
   background: #f1f0ff;
   color: var(--purple);
@@ -79,6 +88,59 @@
   color: #a0a3b1;
   font-size: 9px;
   margin-top: 13px;
+}
+
+.budget-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid #f0c6cb;
+  border-radius: 11px;
+  background: #fff5f5;
+  color: #a52f3f;
+}
+
+.budget-warning-icon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffe4e7;
+  color: #b42336;
+  font-weight: 800;
+}
+
+.budget-warning-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.budget-warning-content > strong {
+  color: #a52f3f;
+  font-size: 12px;
+}
+
+.budget-warning-content p {
+  margin-top: 4px;
+  color: #8c3a46;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.budget-warning-link {
+  align-self: center;
+  color: #a52f3f;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.budget-warning-link:hover {
+  text-decoration: underline;
 }
 
 .dashboard-grid {
@@ -241,5 +303,13 @@
 
   .insight-strip .text-link {
     margin-left: 32px;
+  }
+
+  .budget-warning {
+    flex-wrap: wrap;
+  }
+
+  .budget-warning-link {
+    margin-left: 38px;
   }
 }

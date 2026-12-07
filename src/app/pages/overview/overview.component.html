@@ -14,6 +14,25 @@
   {
   <div class="alert-error">{{ error }}</div>
   }
+  @if (budgetError) {
+  <div class="alert-error">{{ budgetError }}</div>
+  }
+  @if (exceededBudgets.length) {
+  <section class="budget-warning" role="alert">
+    <span class="budget-warning-icon" aria-hidden="true">!</span>
+    <div class="budget-warning-content">
+      <strong>Budget exceeded</strong>
+      @for (budget of exceededBudgets; track budget.id) {
+      <p>
+        {{ budget.name }} spending is {{ budget.spent | currency:'INR':'symbol':'1.0-0' }} against a
+        {{ budget.amountLimit | currency:'INR':'symbol':'1.0-0' }} limit — over by
+        {{ budget.overBy | currency:'INR':'symbol':'1.0-0' }}.
+      </p>
+      }
+    </div>
+    <a routerLink="/budgets" class="budget-warning-link">Review budgets →</a>
+  </section>
+  }
   <div class="summary-grid">
     <article class="summary-card income-card">
       <div class="summary-top"><span class="summary-icon">↗</span><span class="trend-label">MONEY IN</span><span
@@ -22,7 +41,7 @@
       <div class="summary-value">{{ summary?.totalIncome || 0 | currency:'INR':'symbol':'1.0-0' }}</div>
       <div class="summary-foot"><span class="positive-dot"></span>Income recorded this month</div>
     </article>
-    <article class="summary-card expense-card">
+    <article class="summary-card expense-card" [class.over-budget]="exceededBudgets.length > 0">
       <div class="summary-top"><span class="summary-icon">↘</span><span class="trend-label">MONEY OUT</span><span
           class="card-dots">···</span></div>
       <div class="summary-label">Total expenses</div>
