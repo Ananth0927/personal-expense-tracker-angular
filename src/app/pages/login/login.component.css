@@ -358,37 +358,84 @@
 
 .login-footer {
   display: grid;
-  grid-template-columns: 1fr repeat(3, auto);
-  gap: clamp(28px, 7vw, 90px);
+  grid-template-columns: minmax(220px, 1.6fr) repeat(3, minmax(100px, .7fr));
+  gap: clamp(24px, 5vw, 64px);
   align-items: start;
-  padding: 18px clamp(24px, 7vw, 80px) 25px;
-  border-top: 1px solid #f0f1f4;
-  background: rgba(255, 255, 255, .95);
+  padding: 30px clamp(24px, 5vw, 60px) 28px;
+  border-top: 1px solid #e9edf3;
+  background: #fbfcfe;
+}
+
+.login-footer-about {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
 }
 
 .login-footer-brand {
-  color: #4258ad;
-  font: 800 10px 'Manrope', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #293753;
+  font: 800 14px 'Manrope', sans-serif;
+  text-decoration: none;
+}
+
+.login-footer-brand-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #625ef1 0%, #9857e8 100%);
+  box-shadow: 0 4px 10px rgba(105, 83, 225, .18);
+}
+
+.login-footer-brand-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.login-footer-about p {
+  max-width: 245px;
+  margin: 0;
+  color: #737e90;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.login-footer-about small {
+  color: #939cad;
+  font-size: 11px;
 }
 
 .login-footer-group {
   display: grid;
-  gap: 5px;
+  justify-items: start;
+  gap: 9px;
+  padding-top: 4px;
 }
 
 .login-footer-group strong {
-  margin-bottom: 2px;
-  color: #485061;
-  font: 700 8px 'Manrope', sans-serif;
+  margin-bottom: 3px;
+  color: #303b50;
+  font: 700 12px 'Manrope', sans-serif;
 }
 
 .login-footer-group a {
-  color: #9299a6;
-  font-size: 8px;
+  color: #737e90;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color .18s ease;
 }
 
 .login-footer-group a:hover {
-  color: #3d8fe0;
+  color: #5b61df;
 }
 
 .login-brand:focus-visible,
@@ -449,8 +496,13 @@
   }
 
   .login-footer {
-    gap: 18px;
-    padding: 18px 24px 23px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 18px;
+    padding: 24px;
+  }
+
+  .login-footer-about {
+    grid-column: 1 / -1;
   }
 }
 
@@ -523,11 +575,8 @@
   }
 
   .login-footer {
-    grid-template-columns: repeat(3, 1fr);
-    padding: 16px 18px 20px;
-  }
-
-  .login-footer-brand {
-    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+    padding: 22px 18px;
   }
 }

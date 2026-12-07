@@ -32,9 +32,15 @@ export class OverviewComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.summary.totalIncome === 0 && this.summary.totalExpenses === 0) return 'Your month is a blank canvas. Add your first transaction to get started.';
     return `You have ${this.summary.remainingBalance.toLocaleString('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 })} remaining this month. Keep your spending aligned with your goals.`;
   }
-  ngOnInit() { this.load(); }
-  ngAfterViewInit() { this.renderChart(); }
-  ngOnDestroy() { this.chart?.destroy(); }
+  ngOnInit() {
+    this.load();
+  }
+  ngAfterViewInit() {
+    this.renderChart();
+  }
+  ngOnDestroy() {
+    this.chart?.destroy();
+  }
   load() {
     this.error = '';
     this.api.getSummary(this.month).subscribe({

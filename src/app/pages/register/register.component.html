@@ -7,7 +7,7 @@
         <p class="register-description">Set up a clear, simple way to manage your personal finances.</p>
       </div>
 
-      <form [formGroup]="form" (ngSubmit)="submit()" class="register-form">
+      <form [formGroup]="form" (ngSubmit)="submit()" (input)="success = ''" class="register-form">
         <div class="register-fields">
           <div class="register-field">
             <label for="register-name">Full name <span>*</span></label>
@@ -76,6 +76,10 @@
           <div class="register-error" role="alert">{{ error }}</div>
         }
 
+        @if (success) {
+          <div class="register-success" role="status">{{ success }}</div>
+        }
+
         <button class="register-submit" type="submit" [disabled]="form.invalid || loading">
           {{ loading ? 'Creating account...' : 'Sign up' }}
         </button>
@@ -90,7 +94,7 @@
         <a routerLink="/login">Login</a>
       </div>
 
-      <div class="register-illustration">
+       <div class="register-illustration">
         <svg viewBox="0 0 420 330" role="img" aria-label="A person reviewing finances at a desk">
           <ellipse cx="212" cy="170" rx="162" ry="126" fill="#dcecff"/>
           <circle cx="85" cy="82" r="3" fill="#fff"/>

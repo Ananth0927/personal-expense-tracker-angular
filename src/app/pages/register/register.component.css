@@ -137,6 +137,16 @@
   line-height: 1.5;
 }
 
+.register-success {
+  padding: 10px 12px;
+  border: 1px solid #b9e3ce;
+  border-radius: 6px;
+  background: #effaf4;
+  color: #236b49;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .register-submit {
   width: 132px;
   min-height: 43px;

@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 
 @Component({
@@ -12,9 +12,9 @@ import { AuthService } from '../../core/auth.service';
 export class RegisterComponent {
   private fb = inject(FormBuilder);
   private auth = inject(AuthService);
-  private router = inject(Router);
   loading = false;
   error = '';
+  success = '';
   form = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.maxLength(100)]],
     email: ['', [Validators.required, Validators.email]],
@@ -22,9 +22,15 @@ export class RegisterComponent {
   });
   submit() {
     if (this.form.invalid) return;
-    this.loading = true; this.error = '';
+    this.loading = true;
+    this.error = '';
+    this.success = '';
     this.auth.register(this.form.getRawValue()).subscribe({
-      next: () => this.router.navigateByUrl('/overview'),
+      next: () => {
+        this.success = 'Account created successfully. You can now log in.';
+        this.form.reset();
+        this.loading = false;
+      },
       error: err => { this.error = err?.error?.message || 'Unable to create account. This email may already be registered.'; this.loading = false; }
     });
   }

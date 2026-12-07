@@ -21,10 +21,14 @@ export class LoginComponent {
   });
   submit() {
     if (this.form.invalid) return;
-    this.loading = true; this.error = '';
+    this.loading = true;
+    this.error = '';
     this.auth.login(this.form.getRawValue()).subscribe({
       next: () => this.router.navigateByUrl('/overview'),
-      error: err => { this.error = err?.error?.message || 'Unable to sign in. Check your email and password.'; this.loading = false; }
+      error: err => {
+        this.error = err?.error?.message || 'Unable to sign in. Check your email and password.';
+        this.loading = false;
+      }
     });
   }
 }

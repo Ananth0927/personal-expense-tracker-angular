@@ -122,22 +122,35 @@
     </section>
 
     <footer class="login-footer">
-      <a class="login-footer-brand" routerLink="/login">Expense Tracker</a>
-      <div class="login-footer-group">
+      <div class="login-footer-about">
+        <a class="login-footer-brand" routerLink="/login" aria-label="Expense Tracker home">
+          <span class="login-footer-brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M4.5 17.5 9 12.8l3.2 2.4L19.5 7"></path>
+              <path d="M14.8 7h4.7v4.7"></path>
+              <path d="M4.5 20h15"></path>
+            </svg>
+          </span>
+          <span>Expense Tracker</span>
+        </a>
+        <p>Simple tools to help you feel more confident about your money.</p>
+        <small>© 2026 Expense Tracker</small>
+      </div>
+      <nav class="login-footer-group" aria-label="Product links">
         <strong>Product</strong>
         <a routerLink="/about">About</a>
         <a routerLink="/contact">Contact</a>
-      </div>
-      <div class="login-footer-group">
+      </nav>
+      <nav class="login-footer-group" aria-label="Workspace links">
         <strong>Workspace</strong>
         <a routerLink="/overview">Overview</a>
         <a routerLink="/transactions">Transactions</a>
-      </div>
-      <div class="login-footer-group">
+      </nav>
+      <nav class="login-footer-group" aria-label="Planning links">
         <strong>Planning</strong>
         <a routerLink="/categories">Categories</a>
         <a routerLink="/budgets">Budgets</a>
-      </div>
+      </nav>
     </footer>
   </section>
 </main>

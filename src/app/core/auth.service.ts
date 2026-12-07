@@ -22,7 +22,7 @@ export class AuthService {
   }
 
   register(payload: { name: string; email: string; password: string }) {
-    return this.http.post<AuthResponse>(`${this.baseUrl}/register`, payload).pipe(tap(res => this.saveSession(res)));
+    return this.http.post<AuthResponse>(`${this.baseUrl}/register`, payload);
   }
 
   getToken(): string | null {
