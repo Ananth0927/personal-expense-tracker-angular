@@ -11,4 +11,5 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 export class PublicHeaderComponent {
   @Input() theme: 'default' | 'blue' = 'default';
   @Input() showInfoLinks = true;
+  @Input() showSignup = true;
 }

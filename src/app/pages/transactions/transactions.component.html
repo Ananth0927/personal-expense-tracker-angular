@@ -15,7 +15,17 @@
         <button [class.selected]="filter === 'INCOME'" (click)="filter='INCOME'">Income</button>
         <button [class.selected]="filter === 'EXPENSE'" (click)="filter='EXPENSE'">Expenses</button>
       </div>
-      <input class="search-input" placeholder="Search transactions..." (input)="search = $any($event.target).value">
+      <div class="table-toolbar-actions">
+        <input class="search-input" aria-label="Search transactions" placeholder="Search transactions..."
+          (input)="search = $any($event.target).value">
+        <button class="btn btn-ghost export-button" type="button" (click)="downloadFiltered()">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
+            <path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path>
+          </svg>
+          Download Excel
+        </button>
+      </div>
     </div>
     <div class="table-scroll">
       <table>

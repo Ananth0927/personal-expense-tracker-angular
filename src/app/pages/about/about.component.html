@@ -1,45 +1,7 @@
-<div class="about-layout public-page-background">
-  <aside class="about-sidebar">
-    <a class="about-brand" routerLink="/login" aria-label="Expense Tracker home">
-      <span class="about-brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" focusable="false">
-          <path d="M4.5 17.5 9 12.8l3.2 2.4L19.5 7"></path>
-          <path d="M14.8 7h4.7v4.7"></path>
-          <path d="M4.5 20h15"></path>
-        </svg>
-      </span>
-      <span>Expense<br>Tracker</span>
-    </a>
+<div class="about-page public-page-background">
+  <app-public-header theme="blue" [showInfoLinks]="false" [showSignup]="false" />
 
-    <p class="about-nav-label">WORKSPACE</p>
-    <nav class="about-nav" aria-label="Expense tracker pages">
-      <a routerLink="/overview"><span>⌂</span>Overview</a>
-      <a routerLink="/transactions"><span>↕</span>Transactions</a>
-      <a routerLink="/categories"><span>▦</span>Categories</a>
-      <a routerLink="/budgets"><span>◎</span>Budgets</a>
-    </nav>
-
-    <p class="about-nav-label about-info-label">INFORMATION</p>
-    <nav class="about-nav" aria-label="Information pages">
-      <a class="active" routerLink="/about" aria-current="page"><span>ⓘ</span>About</a>
-      <a routerLink="/contact"><span>✉</span>Contact</a>
-    </nav>
-
-    <div class="about-sidebar-cta">
-      <span class="about-cta-spark" aria-hidden="true">✦</span>
-      <strong>Start with a clearer picture.</strong>
-      <p>Bring your income, expenses, and monthly plans together.</p>
-      <a routerLink="/register">Create an account <span aria-hidden="true">→</span></a>
-    </div>
-  </aside>
-
-  <main class="about-main">
-    <header class="about-topbar">
-      <span class="about-topbar-label">PERSONAL FINANCE WORKSPACE</span>
-      <a routerLink="/login">Sign in <span aria-hidden="true">↗</span></a>
-    </header>
-
-    <section class="about-content">
+  <main class="about-content">
       <div class="about-heading">
         <div>
           <p class="about-eyebrow">ABOUT EXPENSE TRACKER</p>
@@ -73,8 +35,6 @@
         <section class="about-details-card" aria-label="About and benefits">
           <nav class="about-tabs" aria-label="About sections">
             <a href="#about-overview" class="selected">Overview</a>
-            <a href="#about-benefits">Benefits</a>
-            <a href="#about-features">Features</a>
           </nav>
 
           <section id="about-overview" class="about-detail-section">
@@ -130,6 +90,5 @@
           </section>
         </section>
       </div>
-    </section>
   </main>
 </div>

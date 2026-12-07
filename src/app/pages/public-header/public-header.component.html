@@ -16,14 +16,16 @@
         <a routerLink="/contact" routerLinkActive="active">Contact</a>
       </nav>
     }
-    <a class="public-signup" routerLink="/register">
-      <svg class="public-signup-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="9" cy="7" r="3.25"></circle>
-        <path d="M3.5 20v-1a5.5 5.5 0 0 1 11 0v1"></path>
-        <path d="M19 8v7"></path>
-        <path d="M15.5 11.5h7"></path>
-      </svg>
-      New User Registration
-    </a>
+    @if (showSignup) {
+      <a class="public-signup" routerLink="/register">
+        <svg class="public-signup-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="9" cy="7" r="3.25"></circle>
+          <path d="M3.5 20v-1a5.5 5.5 0 0 1 11 0v1"></path>
+          <path d="M19 8v7"></path>
+          <path d="M15.5 11.5h7"></path>
+        </svg>
+        New User Registration
+      </a>
+    }
   </div>
 </header>

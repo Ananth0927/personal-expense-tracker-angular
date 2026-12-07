@@ -1,6 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import * as XLSX from '@e965/xlsx';
 import { ExpenseApiService } from '../../core/expense-api.service';
 import { Category, Transaction, TransactionType } from '../../core/models';
 import { PageShellComponent } from '../../shared/page-shell';
@@ -34,6 +35,25 @@ export class TransactionsComponent implements OnInit {
     const q = this.search.toLowerCase();
     return this.transactions.filter(t => (this.filter === 'ALL' || t.type === this.filter) && `${t.description} ${t.categoryName || ''}`.toLowerCase().includes(q))
       .sort((a, b) => b.transactionDate.localeCompare(a.transactionDate));
+  }
+  downloadFiltered() {
+    const rows = this.filtered.map(transaction => ({
+      Description: transaction.description,
+      Category: transaction.categoryName || 'Uncategorized',
+      Date: transaction.transactionDate,
+      Type: transaction.type === 'INCOME' ? 'Income' : 'Expense',
+      Amount: transaction.amount
+    }));
+    const worksheet = XLSX.utils.json_to_sheet(rows);
+    worksheet['!cols'] = [{ wch: 32 }, { wch: 22 }, { wch: 14 }, { wch: 12 }, { wch: 16 }];
+    for (let row = 2; row <= rows.length + 1; row++) {
+      const amountCell = worksheet[`E${row}`];
+      if (amountCell) amountCell.z = '"₹"#,##0.00';
+    }
+
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Transactions');
+    XLSX.writeFile(workbook, `transactions-${new Date().toISOString().slice(0, 10)}.xlsx`);
   }
   get availableCategories() { return this.categories.filter(c => c.type === this.form.controls.type.value); }
   ngOnInit() { this.load(); }
