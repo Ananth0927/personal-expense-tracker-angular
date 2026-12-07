@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'https://personal-expense-tracker-backend-4.onrender.com/api'
+  apiUrl: 'http://localhost:9090/api'
 };
