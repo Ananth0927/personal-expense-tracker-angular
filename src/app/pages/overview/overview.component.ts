@@ -38,6 +38,10 @@ export class OverviewComponent implements OnInit, AfterViewInit, OnDestroy {
   emailStatus = '';
   emailEnabled = false;
   emailSaving = false;
+  emailDialogOpen = false;
+  emailDialogTitle = '';
+  emailDialogMessage = '';
+  emailDialogError = false;
   summaryLoading = false;
   budgetsLoading = false;
   chart?: Chart;
@@ -158,15 +162,28 @@ export class OverviewComponent implements OnInit, AfterViewInit, OnDestroy {
     this.api.sendMonthlyEmailSummary(payload).subscribe({
       next: () => {
         this.emailEnabled = true;
-        this.emailStatus = 'Email summary sent.';
+        this.emailStatus = 'Email sent successfully.';
         this.emailSaving = false;
+        this.showEmailStatus('Email Summary', this.emailStatus);
       },
       error: err => {
         this.emailEnabled = false;
         this.emailError = err?.error?.message || 'Could not send the email summary.';
         this.emailSaving = false;
+        this.showEmailStatus('Email Summary', this.emailError, true);
       }
     });
+
+    this.showEmailStatus('Email Summary', 'Your monthly summary email is being sent. You will receive it shortly.');
+  }
+  showEmailStatus(title: string, message: string, error = false) {
+    this.emailDialogTitle = title;
+    this.emailDialogMessage = message;
+    this.emailDialogError = error;
+    this.emailDialogOpen = true;
+  }
+  closeEmailStatus() {
+    this.emailDialogOpen = false;
   }
   renderChart() {
     if (!this.chartCanvas || !this.categoryRows.length) { this.chart?.destroy(); return; }

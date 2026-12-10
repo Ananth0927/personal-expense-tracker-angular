@@ -6,8 +6,9 @@
       <p class="muted">Here's what's happening with your money this month.</p>
     </div>
     <div class="heading-actions">
+      @if (exceededBudgets.length) {
       <label class="email-toggle" [class.email-toggle-disabled]="emailToggleDisabled">
-        <span>{{ emailSaving ? 'Updating email…' : 'Enable email' }}</span>
+        <span>{{ emailSaving ? 'Sending email…' : 'Enable email' }}</span>
         <input
           type="checkbox"
           role="switch"
@@ -17,15 +18,13 @@
           (ngModelChange)="updateEmailPreference($event)">
         <span class="email-toggle-track" aria-hidden="true"></span>
       </label>
+    }
       <input class="month-input" type="month" [(ngModel)]="month" (change)="load()">
       <a class="btn btn-primary" routerLink="/transactions">＋ Add transaction</a>
     </div>
   </div>
   @if (emailError) {
   <div class="alert-error" role="alert">{{ emailError }}</div>
-  }
-  @if (emailStatus) {
-  <p class="email-status" role="status">{{ emailStatus }}</p>
   }
   @if (error)
   {
@@ -142,3 +141,18 @@
     <a routerLink="/budgets" class="text-link">Manage budgets →</a>
   </section>
 </app-page-shell>
+@if (emailDialogOpen) {
+  <div class="email-dialog-backdrop" (click)="closeEmailStatus()">
+    <section class="email-dialog" [class.email-dialog-error]="emailDialogError" (click)="$event.stopPropagation()" role="dialog"
+      aria-modal="true" aria-labelledby="email-dialog-title">
+      <div class="email-dialog-heading">
+        <h2 id="email-dialog-title">{{ emailDialogTitle }}</h2>
+        <button type="button" class="icon-button" aria-label="Close" (click)="closeEmailStatus()">×</button>
+      </div>
+      <p>{{ emailDialogMessage }}</p>
+      <div class="email-dialog-actions">
+        <button type="button" class="btn btn-primary" (click)="closeEmailStatus()">OK</button>
+      </div>
+    </section>
+  </div>
+}

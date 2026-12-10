@@ -71,6 +71,51 @@
   font-size: 11px;
 }
 
+.email-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(29, 31, 50, .42);
+}
+
+.email-dialog {
+  width: min(100%, 420px);
+  background: #fff;
+  border-radius: 15px;
+  padding: 24px;
+  box-shadow: 0 25px 80px #17182d30;
+}
+
+.email-dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.email-dialog-heading h2 {
+  font-size: 21px;
+}
+
+.email-dialog p {
+  color: #62667a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.email-dialog-error p {
+  color: #a52f3f;
+}
+
+.email-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
 .summary-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
