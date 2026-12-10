@@ -1,1 +1,1 @@
-apiUrl: 'https://personal-expense-tracker-backend-7.onrender.com/api'
+apiUrl: 'https://personal-expense-tracker-backend-8.onrender.com/api'
